@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es" id="html-root">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jesús Grave Fuentes — Portafolio de Proyectos Web</title>
+<meta name="description" content="Portafolio de sitios web desarrollados por Jesús Grave Fuentes — soporte IT y desarrollo web, Guadalajara, México.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0D1117;
+    --surface:#141B22;
+    --border:#242D38;
+    --border-soft:#1B232C;
+    --text:#E6EDF3;
+    --text-dim:#8B98A6;
+    --text-faint:#5B6672;
+    --accent:#D4A15C;
+    --status-live:#5FBD8A;
+    --status-process:#D4A15C;
+    --status-off:#C4634F;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  .wrap{max-width:920px;margin:0 auto;padding:0 24px;}
+
+  /* Header */
+  header{
+    border-bottom:1px solid var(--border-soft);
+    padding:56px 0 32px;
+    position:relative;
+  }
+  .lang-switch{
+    position:absolute;
+    top:56px;
+    right:24px;
+    display:flex;
+    align-items:center;
+    gap:0;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    border:1px solid var(--border);
+    border-radius:5px;
+    overflow:hidden;
+  }
+  .lang-switch button{
+    background:transparent;
+    border:none;
+    color:var(--text-dim);
+    padding:7px 12px;
+    cursor:pointer;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:.04em;
+    transition:background .15s, color .15s;
+  }
+  .lang-switch button.active{
+    background:var(--surface);
+    color:var(--accent);
+  }
+  .lang-switch button:not(.active):hover{color:var(--text);}
+  .lang-switch .divider{width:1px;background:var(--border);align-self:stretch;}
+  @media (max-width:560px){
+    .lang-switch{position:static;margin-top:18px;width:fit-content;}
+  }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:.12em;
+    color:var(--accent);
+    text-transform:uppercase;
+    margin-bottom:14px;
+  }
+  h1{
+    font-size:clamp(28px,4.5vw,42px);
+    font-weight:700;
+    letter-spacing:-0.02em;
+    margin-bottom:8px;
+  }
+  .role{
+    font-size:16px;
+    color:var(--text-dim);
+    margin-bottom:22px;
+  }
+  .contact-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px 18px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+  }
+  .contact-row a{
+    color:var(--text);
+    text-decoration:none;
+    border-bottom:1px solid var(--border);
+    padding-bottom:2px;
+    transition:border-color .15s, color .15s;
+  }
+  .contact-row a:hover{color:var(--accent);border-color:var(--accent);}
+
+  /* Status bar */
+  .statusbar{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px 0;
+    justify-content:space-between;
+    align-items:center;
+    padding:16px 0;
+    border-bottom:1px solid var(--border-soft);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    color:var(--text-faint);
+    letter-spacing:.04em;
+  }
+  .statusbar .stats span{color:var(--text-dim);}
+  .statusbar .dot-live{color:var(--status-live);}
+  .statusbar .dot-process{color:var(--status-process);}
+
+  /* Intro line */
+  .intro{
+    padding:28px 0 8px;
+    max-width:640px;
+    color:var(--text-dim);
+    font-size:15px;
+  }
+
+  /* Grid */
+  .grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+    padding:28px 0 60px;
+  }
+  @media (max-width:680px){
+    .grid{grid-template-columns:1fr;}
+  }
+
+  .card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:6px;
+    padding:22px 22px 20px;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    transition:border-color .2s, transform .2s;
+  }
+  .card:hover{border-color:#3A4552;transform:translateY(-2px);}
+
+  .card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px;
+    letter-spacing:.06em;
+  }
+  .site-id{color:var(--text-faint);}
+  .status{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    text-transform:uppercase;
+  }
+  .status .dot{
+    width:7px;height:7px;border-radius:50%;
+    display:inline-block;
+  }
+  .status.live .dot{background:var(--status-live);box-shadow:0 0 6px var(--status-live);}
+  .status.live{color:var(--status-live);}
+  .status.process .dot{background:var(--status-process);box-shadow:0 0 6px var(--status-process);}
+  .status.process{color:var(--status-process);}
+
+  .card h2{
+    font-size:19px;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  .card p{
+    color:var(--text-dim);
+    font-size:14px;
+    flex-grow:1;
+  }
+  .note{
+    font-size:12.5px;
+    color:var(--text-faint);
+    font-style:italic;
+  }
+  .tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:var(--text-faint);
+  }
+  .tags span{
+    border:1px solid var(--border);
+    border-radius:4px;
+    padding:3px 8px;
+  }
+  .card-link{
+    margin-top:4px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    color:var(--accent);
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    width:fit-content;
+    border-bottom:1px solid transparent;
+  }
+  .card-link:hover{border-bottom-color:var(--accent);}
+
+  /* Footer */
+  footer{
+    border-top:1px solid var(--border-soft);
+    padding:36px 0 48px;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    gap:16px;
+    align-items:center;
+  }
+  footer .avail{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    color:var(--status-live);
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  footer .avail .dot{
+    width:7px;height:7px;border-radius:50%;background:var(--status-live);
+    box-shadow:0 0 6px var(--status-live);
+  }
+  footer .links{
+    display:flex;
+    gap:18px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+  }
+  footer a{color:var(--text-dim);text-decoration:none;border-bottom:1px solid var(--border);padding-bottom:2px;}
+  footer a:hover{color:var(--accent);border-color:var(--accent);}
+  .fineprint{
+    width:100%;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:var(--text-faint);
+    padding-top:18px;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="lang-switch">
+      <button id="btn-es" class="active" onclick="setLang('es')">ES</button>
+      <div class="divider"></div>
+      <button id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+    <div class="eyebrow" data-i18n="eyebrow">Portafolio de proyectos</div>
+    <h1>Jesús Grave Fuentes</h1>
+    <div class="role" data-i18n="role">Soporte IT &amp; Desarrollo Web — Zapopan, Guadalajara, México</div>
+    <div class="contact-row">
+      <a href="mailto:jesus.gravefuentes@gmail.com">jesus.gravefuentes@gmail.com</a>
+      <a href="https://wa.me/523324963250">WhatsApp · +52 33 2496 3250</a>
+    </div>
+  </header>
+
+  <div class="statusbar">
+    <div class="stats mono">
+      <span data-i18n="stat-projects">4 PROYECTOS</span> · <span class="dot-live">●</span> <span data-i18n="stat-live">3 EN LÍNEA</span> · <span class="dot-process">●</span> <span data-i18n="stat-process">1 EN PROCESO</span>
+    </div>
+    <div class="mono" data-i18n="stat-updated">ÚLTIMA ACTUALIZACIÓN · AGO 2026</div>
+  </div>
+
+  <div class="intro" data-i18n="intro">
+    Sitios construidos desde cero, sin plantillas ni builders — HTML, CSS y JavaScript puro. Cada proyecto de principio a fin: diseño, desarrollo y publicación.
+  </div>
+
+  <main class="grid">
+
+    <div class="card">
+      <div class="card-top">
+        <span class="site-id">SITE-01</span>
+        <span class="status live"><span class="dot"></span><span data-i18n="status-live-1">En línea</span></span>
+      </div>
+      <h2>La Casa de los Abuelos</h2>
+      <p data-i18n="desc-1">Sitio de reservas para un hospedaje familiar en Tecalitlán, Jalisco. Galería de habitaciones, ubicación con mapa integrado y reservación directa por WhatsApp y formulario.</p>
+      <div class="note" data-i18n="note-1">Dominio propio temporalmente offline — demo disponible en el link.</div>
+      <div class="tags"><span>HTML/CSS/JS</span><span>Google Maps</span><span>WhatsApp API</span></div>
+      <a class="card-link" href="https://savagegravesys.github.io/LaCasaDeLosAbuelos/" target="_blank" rel="noopener"><span data-i18n="link-1">Ver demo</span> →</a>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="site-id">SITE-02</span>
+        <span class="status process"><span class="dot"></span><span data-i18n="status-process-2">En proceso</span></span>
+      </div>
+      <h2>Weibull Business Intelligence</h2>
+      <p data-i18n="desc-2">Landing corporativa para una consultora de datos y estrategia de negocio. Sección de servicios, video institucional y partners tecnológicos.</p>
+      <div class="tags"><span>HTML/CSS/JS</span><span data-i18n="tag-corp">Diseño corporativo</span></div>
+      <a class="card-link" href="https://savagegravesys.github.io/weibull/" target="_blank" rel="noopener"><span data-i18n="link-2">Ver avance</span> →</a>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="site-id">SITE-03</span>
+        <span class="status live"><span class="dot"></span><span data-i18n="status-live-3">En línea</span></span>
+      </div>
+      <h2 data-i18n="title-3">Jesús Grave · Soluciones Digitales</h2>
+      <p data-i18n="desc-3">Portafolio propio de servicios de IT, con doble vista — una orientada a clientes, otra en formato terminal para perfiles técnicos — mostrando soporte técnico, desarrollo web y respaldo en la nube.</p>
+      <div class="tags"><span>HTML/CSS/JS</span><span data-i18n="tag-dualux">UX dual</span><span>GitHub Pages</span></div>
+      <a class="card-link" href="https://savagegravesys.github.io/jesusgrave/" target="_blank" rel="noopener"><span data-i18n="link-3">Ver sitio</span> →</a>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="site-id">SITE-04</span>
+        <span class="status live"><span class="dot"></span><span data-i18n="status-live-4">En línea</span></span>
+      </div>
+      <h2 data-i18n="title-4">Colección de Monedas del Abuelo</h2>
+      <p data-i18n="desc-4">Catálogo digital de una colección numismática familiar. Clasificación por categoría, condición y rango de valor estimado, pensado para consulta rápida antes de vender.</p>
+      <div class="tags"><span>HTML/CSS</span><span data-i18n="tag-data">Organización de datos</span></div>
+      <a class="card-link" href="https://savagegravesys.github.io/ColeccionMonedasAbuelo/" target="_blank" rel="noopener"><span data-i18n="link-4">Ver catálogo</span> →</a>
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="avail"><span class="dot"></span><span data-i18n="avail">Disponible para nuevas oportunidades</span></div>
+    <div class="links">
+      <a href="mailto:jesus.gravefuentes@gmail.com" data-i18n="link-email">Email</a>
+      <a href="https://wa.me/523324963250">WhatsApp</a>
+    </div>
+    <div class="fineprint" data-i18n="fineprint">Jesús Grave Fuentes — Zapopan, Guadalajara, México</div>
+  </footer>
+</div>
+
+<script>
+  const translations = {
+    es: {
+      "eyebrow": "Portafolio de proyectos",
+      "role": "Soporte IT &amp; Desarrollo Web — Zapopan, Guadalajara, México",
+      "stat-projects": "4 PROYECTOS",
+      "stat-live": "3 EN LÍNEA",
+      "stat-process": "1 EN PROCESO",
+      "stat-updated": "ÚLTIMA ACTUALIZACIÓN · AGO 2026",
+      "intro": "Sitios construidos desde cero, sin plantillas ni builders — HTML, CSS y JavaScript puro. Cada proyecto de principio a fin: diseño, desarrollo y publicación.",
+      "status-live-1": "En línea",
+      "desc-1": "Sitio de reservas para un hospedaje familiar en Tecalitlán, Jalisco. Galería de habitaciones, ubicación con mapa integrado y reservación directa por WhatsApp y formulario.",
+      "note-1": "Dominio propio temporalmente offline — demo disponible en el link.",
+      "link-1": "Ver demo",
+      "status-process-2": "En proceso",
+      "desc-2": "Landing corporativa para una consultora de datos y estrategia de negocio. Sección de servicios, video institucional y partners tecnológicos.",
+      "tag-corp": "Diseño corporativo",
+      "link-2": "Ver avance",
+      "status-live-3": "En línea",
+      "title-3": "Jesús Grave · Soluciones Digitales",
+      "desc-3": "Portafolio propio de servicios de IT, con doble vista — una orientada a clientes, otra en formato terminal para perfiles técnicos — mostrando soporte técnico, desarrollo web y respaldo en la nube.",
+      "tag-dualux": "UX dual",
+      "link-3": "Ver sitio",
+      "status-live-4": "En línea",
+      "title-4": "Colección de Monedas del Abuelo",
+      "desc-4": "Catálogo digital de una colección numismática familiar. Clasificación por categoría, condición y rango de valor estimado, pensado para consulta rápida antes de vender.",
+      "tag-data": "Organización de datos",
+      "link-4": "Ver catálogo",
+      "avail": "Disponible para nuevas oportunidades",
+      "link-email": "Email",
+      "fineprint": "Jesús Grave Fuentes — Zapopan, Guadalajara, México"
+    },
+    en: {
+      "eyebrow": "Project Portfolio",
+      "role": "IT Support &amp; Web Development — Zapopan, Guadalajara, Mexico",
+      "stat-projects": "4 PROJECTS",
+      "stat-live": "3 LIVE",
+      "stat-process": "1 IN PROGRESS",
+      "stat-updated": "LAST UPDATED · AUG 2026",
+      "intro": "Sites built from scratch, no templates or builders — pure HTML, CSS and JavaScript. Every project end-to-end: design, development, and deployment.",
+      "status-live-1": "Live",
+      "desc-1": "Booking site for a family-run guesthouse in Tecalitlán, Jalisco. Room gallery, embedded map location, and direct booking via WhatsApp and form.",
+      "note-1": "Original domain temporarily offline — demo available at the link.",
+      "link-1": "View demo",
+      "status-process-2": "In progress",
+      "desc-2": "Corporate landing page for a data and business strategy consultancy. Services section, brand video, and technology partners.",
+      "tag-corp": "Corporate design",
+      "link-2": "View progress",
+      "status-live-3": "Live",
+      "title-3": "Jesús Grave · Digital Solutions",
+      "desc-3": "Personal IT services portfolio with a dual view — one for clients, one in terminal format for technical audiences — showcasing technical support, web development, and cloud backup.",
+      "tag-dualux": "Dual UX",
+      "link-3": "View site",
+      "status-live-4": "Live",
+      "title-4": "Grandfather's Coin Collection",
+      "desc-4": "Digital catalog of a family numismatic collection. Classification by category, condition, and estimated value range, built for quick reference before selling.",
+      "tag-data": "Data organization",
+      "link-4": "View catalog",
+      "avail": "Available for new opportunities",
+      "link-email": "Email",
+      "fineprint": "Jesús Grave Fuentes — Zapopan, Guadalajara, Mexico"
+    }
+  };
+
+  function setLang(lang){
+    document.getElementById('html-root').setAttribute('lang', lang);
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if(translations[lang][key] !== undefined){
+        el.innerHTML = translations[lang][key];
+      }
+    });
+    document.getElementById('btn-es').classList.toggle('active', lang === 'es');
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    try { localStorage.setItem('portfolio-lang', lang); } catch(e) {}
+  }
+
+  (function initLang(){
+    let saved = null;
+    try { saved = localStorage.getItem('portfolio-lang'); } catch(e) {}
+    if(saved === 'en'){ setLang('en'); }
+  })();
+</script>
+
+</body>
+</html>
